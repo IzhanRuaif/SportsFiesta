@@ -1,0 +1,4 @@
+# Local environment files in any project folder
+.env
+.env.*
+!.env.example

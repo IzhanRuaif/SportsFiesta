@@ -30,7 +30,13 @@ The [score handler](backend/routes/scores.js) records the event, team, judge and
 
 ## Run locally
 
-Install Node.js and npm and start MongoDB. Set `MONGO_URI` and `JWT_SECRET` in the backend environment. Use a separate test database and private signing secret.
+Install Node.js and npm and start MongoDB. Copy [`backend/.env.example`](backend/.env.example) to `backend/.env`. Check `MONGO_URI` and set `JWT_SECRET` to the output of this command. Generate a different value for each project.
+
+~~~bash
+node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"
+~~~
+
+Copy [`frontend/.env.example`](frontend/.env.example) to `frontend/.env`. Keep the socket URL aligned with the API and leave the Gemini field blank to skip AI features. Restart both processes after configuration changes.
 
 **Terminal 1 · Express API**
 
@@ -54,4 +60,4 @@ Open [localhost:3000](http://localhost:3000/). The client expects the API at `ht
 
 - **Live updates** — The route emits `updateLeaderboard` when a socket is available. In [app.js](backend/app.js), the middleware attaching `req.io` runs after the score routes. Verify the standings after refreshing before relying on automatic updates.
 - **Gemini** — The [client integration](frontend/src/services/gemini.js) references `REACT_APP_GEMINI_API_KEY`. Browser bundles expose client configuration. Keep private keys on a server.
-- **Configuration** — Both app directories track environment files. Rotate any exposed credentials and keep replacements outside Git.
+- **Configuration** — Keep signing secrets and database credentials in the backend only. Git ignores local environment files.
